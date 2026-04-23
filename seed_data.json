@@ -1,0 +1,93 @@
+[
+  {
+    "id": "HELIOS_001",
+    "title": "Category 5 Hurricane Milton — Gulf Coast Landfall",
+    "category": "Severe Storms",
+    "severity": "emergency",
+    "region": "Gulf of Mexico, Florida",
+    "summary": "Catastrophic Category 5 hurricane making landfall with sustained winds of 180 mph and storm surge up to 18 feet. Mass evacuations ordered for Tampa Bay area. Infrastructure damage expected to be severe.",
+    "latitude": 27.9944,
+    "longitude": -82.4451,
+    "epicImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Hurricane_Isabel_from_ISS.jpg/640px-Hurricane_Isabel_from_ISS.jpg",
+    "sourceUrl": "https://www.nhc.noaa.gov/",
+    "timestamp": "2026-04-21T08:00:00Z"
+  },
+  {
+    "id": "HELIOS_002",
+    "title": "Dixie Wildfire — Northern California Escalation",
+    "category": "Wildfires",
+    "severity": "warning",
+    "region": "Northern California, USA",
+    "summary": "Fast-moving wildfire driven by strong offshore winds has consumed 420,000 acres. Containment at 18%. Multiple communities under mandatory evacuation. Red flag warning in effect through Tuesday.",
+    "latitude": 40.1667,
+    "longitude": -121.5,
+    "epicImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Wildfire_in_California_2018.jpg/640px-Wildfire_in_California_2018.jpg",
+    "sourceUrl": "https://inciweb.nwcg.gov/",
+    "timestamp": "2026-04-20T14:30:00Z"
+  },
+  {
+    "id": "HELIOS_003",
+    "title": "Brahmaputra River Flash Flooding — Bangladesh",
+    "category": "Floods",
+    "severity": "emergency",
+    "region": "Sylhet Division, Bangladesh",
+    "summary": "Unprecedented monsoon flooding has submerged 60% of Sylhet Division. Over 2 million displaced. Rescue operations ongoing but hampered by road closures. Water levels 3 meters above danger mark.",
+    "latitude": 24.8949,
+    "longitude": 91.8687,
+    "epicImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Bangladesh_floods.jpg/640px-Bangladesh_floods.jpg",
+    "sourceUrl": "https://floodlist.com/",
+    "timestamp": "2026-04-21T02:15:00Z"
+  },
+  {
+    "id": "HELIOS_004",
+    "title": "M6.8 Earthquake — Eastern Turkey, Kahramanmaraş",
+    "category": "Earthquakes",
+    "severity": "warning",
+    "region": "Kahramanmaraş, Turkey",
+    "summary": "Magnitude 6.8 earthquake struck at 11km depth triggering multiple aftershocks. Structural damage reported in central districts. Emergency response teams deployed. Tsunami advisory not issued.",
+    "latitude": 37.5858,
+    "longitude": 36.9371,
+    "epicImageUrl": null,
+    "sourceUrl": "https://earthquake.usgs.gov/",
+    "timestamp": "2026-04-19T22:47:00Z"
+  },
+  {
+    "id": "HELIOS_005",
+    "title": "Mount Merapi Volcanic Eruption — Java, Indonesia",
+    "category": "Volcanoes",
+    "severity": "emergency",
+    "region": "Central Java, Indonesia",
+    "summary": "Mount Merapi erupted at 03:45 local time sending pyroclastic flows 7km down the southern flank. Alert level raised to IV (Highest). Exclusion zone expanded to 10km radius. Ash fall reported in Yogyakarta.",
+    "latitude": -7.5407,
+    "longitude": 110.4457,
+    "epicImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Mount_Merapi_2006.jpg/640px-Mount_Merapi_2006.jpg",
+    "sourceUrl": "https://magma.esdm.go.id/",
+    "timestamp": "2026-04-21T06:30:00Z"
+  },
+  {
+    "id": "HELIOS_006",
+    "title": "Saharan Dust Storm — Coastal West Africa",
+    "category": "Dust Haze",
+    "severity": "watch",
+    "region": "Dakar, Senegal",
+    "summary": "Dense Saharan dust plume moving westward across the Atlantic. Visibility reduced to below 1km in coastal areas. Air quality index reaching hazardous levels. Residents advised to limit outdoor activity.",
+    "latitude": 14.6928,
+    "longitude": -17.4467,
+    "epicImageUrl": null,
+    "sourceUrl": "https://earthobservatory.nasa.gov/",
+    "timestamp": "2026-04-20T10:00:00Z"
+  },
+  {
+    "id": "HELIOS_007",
+    "title": "Antarctic Ice Shelf Calving Event — Ross Ice Shelf",
+    "category": "Sea and Lake Ice",
+    "severity": "watch",
+    "region": "Ross Ice Shelf, Antarctica",
+    "summary": "A 1,200 sq km iceberg (A-83) has calved from the Ross Ice Shelf. Satellite imagery confirms complete separation. Event monitored for potential impact on regional ocean circulation and sea level indicators.",
+    "latitude": -78.5,
+    "longitude": -162.0,
+    "epicImageUrl": null,
+    "sourceUrl": "https://nsidc.org/",
+    "timestamp": "2026-04-18T16:20:00Z"
+  }
+]

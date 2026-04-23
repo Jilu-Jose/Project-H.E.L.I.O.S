@@ -1,0 +1,334 @@
+/* =========================================================
+   H.E.L.I.O.S — Global Styles
+   Black & White Monochrome Theme
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ── Base reset ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #000000;
+  --panel:     #0a0a0a;
+  --panel-alt: #111111;
+  --panel-hover: #161616;
+  --border:    rgba(255, 255, 255, 0.08);
+  --border-2:  rgba(255, 255, 255, 0.18);
+  --border-3:  rgba(255, 255, 255, 0.35);
+  --accent:    #ffffff;
+  --accent2:   #cccccc;
+  --text:      #f0f0f0;
+  --muted:     #666666;
+  --muted2:    #444444;
+
+  --emergency: #ff3b3b;
+  --warning:   #f59e0b;
+  --watch:     #22c55e;
+
+  --emergency-bg: rgba(255, 59, 59, 0.12);
+  --warning-bg:   rgba(245, 158, 11, 0.12);
+  --watch-bg:     rgba(34, 197, 94, 0.12);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ── Custom scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+/* ── App layout ─────────────────────────────────────────── */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.dashboard-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ── Event panel ────────────────────────────────────────── */
+.event-panel {
+  width: 380px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border-2);
+  overflow: hidden;
+}
+
+/* ── Map panel ──────────────────────────────────────────── */
+.map-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Glass card ─────────────────────────────────────────── */
+.glass-card {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+}
+
+/* ── Severity badges ───────────────────────────────────────── */
+.badge-emergency {
+  background: rgba(255, 59, 59, 0.15);
+  color: #ff4444;
+  border: 1px solid rgba(255, 59, 59, 0.45);
+}
+.badge-warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.badge-watch {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+/* ── Glow pulse animation for live indicator ────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px #fff, 0 0 8px #fff; opacity: 1; }
+  50%       { box-shadow: 0 0 10px #fff, 0 0 22px rgba(255,255,255,0.4); opacity: 0.6; }
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: glow-pulse 2s infinite;
+}
+
+/* ── Marker pulse in map ────────────────────────────────── */
+@keyframes marker-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.3); opacity: 0.6; }
+}
+.helios-marker { animation: marker-pulse 2.5s ease-in-out infinite; }
+
+/* ── Event list item ────────────────────────────────────── */
+.event-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: transparent;
+}
+.event-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid rgba(255,255,255,0.6);
+  padding-left: 12px;
+}
+.event-item.selected {
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 2px solid #ffffff;
+}
+
+/* ── Leaflet popup overrides ────────────────────────────── */
+.leaflet-popup-content-wrapper {
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9) !important;
+  color: #f0f0f0 !important;
+}
+.leaflet-popup-tip { background: #0a0a0a !important; }
+.leaflet-popup-content { margin: 0 !important; }
+.leaflet-container {
+  background: #050505 !important;
+  font-family: 'Inter', sans-serif !important;
+  /* grayscale removed — weather overlay needs full color */
+}
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: #444 !important;
+  font-size: 10px !important;
+}
+
+/* ── Filter button ────────────────────────────────────────── */
+.filter-btn {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: 'Inter', sans-serif;
+}
+.filter-btn.active-all       { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(255,255,255,0.08); }
+.filter-btn.active-emergency { border-color: rgba(255,59,59,0.6);   color: #ff4444; background: rgba(255,59,59,0.12); }
+.filter-btn.active-warning   { border-color: rgba(245,158,11,0.6);  color: #f59e0b; background: rgba(245,158,11,0.12); }
+.filter-btn.active-watch     { border-color: rgba(34,197,94,0.55);  color: #22c55e; background: rgba(34,197,94,0.1); }
+.filter-btn:not(.active-all):not(.active-emergency):not(.active-warning):not(.active-watch) {
+  color: var(--muted); background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08);
+}
+.filter-btn:hover { opacity: 0.8; transform: translateY(-1px); }
+
+/* ── Search input ───────────────────────────────────────── */
+.search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  padding: 8px 12px 8px 36px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+/* ── Stat card ──────────────────────────────────────────── */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* ── Fade in animation ──────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.3s ease-out; }
+
+/* ── n8n status panel ───────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.n8n-blink { animation: blink 1.2s step-start infinite; }
+
+/* ── Reset button ───────────────────────────────────────── */
+.reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.reset-btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.7);
+  color: #fff;
+}
+.reset-btn:active { transform: scale(0.97); }
+.reset-btn.confirming {
+  border-color: rgba(255,255,255,0.9);
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+
+/* ── Weather canvas overlay ─────────────────────────────────────── */
+.weather-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 450;
+}
+
+/* ── Weather toggle button ──────────────────────────────────────── */
+.weather-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  outline: none;
+}
+.weather-btn:hover { background: rgba(255,255,255,0.06); }
+
+/* ── Keyframes: storm vortex rotation ──────────────────────────── */
+@keyframes storm-vortex {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Keyframes: radar sweep ─────────────────────────────────────── */
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Keyframes: lightning flash ─────────────────────────────────── */
+@keyframes lightning-flash {
+  0%, 90%, 100% { opacity: 0; }
+  92%            { opacity: 0.18; }
+  94%            { opacity: 0; }
+  96%            { opacity: 0.12; }
+}
+
+/* ── Keyframes: cloud drift ─────────────────────────────────────── */
+@keyframes cloud-drift {
+  from { transform: translateX(-80px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { transform: translateX(calc(100vw + 120px)); opacity: 0; }
+}
+
+/* ── Keyframes: rain fall ───────────────────────────────────────── */
+@keyframes rain-fall {
+  from { transform: translateY(-20px) translateX(0); opacity: 0.3; }
+  to   { transform: translateY(100vh) translateX(20px); opacity: 0; }
+}
+
+/* ── Keyframes: heat pulse ──────────────────────────────────────── */
+@keyframes heat-pulse {
+  0%, 100% { transform: scale(1);   opacity: 0.5; }
+  50%       { transform: scale(1.1); opacity: 0.75; }
+}
+
+/* ── Keyframes: radar ring expand ───────────────────────────────── */
+@keyframes radar-ring-expand {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
